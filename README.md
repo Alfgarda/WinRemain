@@ -6,7 +6,7 @@ It packs everything you would want back after a clean reinstall into a single, s
 
 ## Features
 
-- **TrustedInstaller elevation, built in.** No external `NSudo` executable. After starting as administrator, the app launches its own helper through a `winlogon` SYSTEM token; the helper obtains the `TrustedInstaller.exe` service token and runs `robocopy` / `reg` / `pnputil` / `netsh` via `CreateProcessWithTokenW`. Protected locations that even an administrator cannot read (for example `C:\Windows\CSC`) are backed up successfully.
+- **TrustedInstaller elevation, built in.** No external `NSudo` executable. After starting as administrator, the app launches its own helper through a `winlogon` SYSTEM token; the helper obtains the `TrustedInstaller.exe` service token and runs `robocopy` / `reg` / `pnputil` / `netsh` as TrustedInstaller. Protected locations that even an administrator cannot read (for example `C:\Windows\CSC`) are backed up successfully.
 - **Per-item failure prompts.** When a single backup item fails, a dialog appears immediately offering **Retry**, **Skip**, or **Cancel all** — instead of a single "backup failed" message after the whole run.
 - **Tri-state checkboxes.** The item tree supports an indeterminate (dash) state for parent nodes, drawn with an overlay so it stays readable in both light and dark themes.
 - **Backup detection & restore.** Reads `manifest.json` from a backup folder and restores every item, showing size and status per entry.
@@ -39,7 +39,7 @@ which is equivalent to:
 dotnet publish winui\WinRemain.csproj -c Release -o dist
 ```
 
-The output is `dist\WinRemain.exe` and requires the .NET 10 desktop runtime.
+The output is `dist\WinRemain.exe`. The build is framework-dependent for .NET, so the **.NET 10 Desktop Runtime** must be installed on the target machine; the Windows App SDK is bundled.
 
 ## Usage
 
@@ -51,3 +51,23 @@ The output is `dist\WinRemain.exe` and requires the .NET 10 desktop runtime.
 ## Notes
 
 The default backup destination is `D:\SystemBackup` and can be changed in the UI; settings are stored in `config.json` next to the executable.
+
+## License
+
+Licensed under the **Apache License, Version 2.0**. See [LICENSE](LICENSE) for the full text.
+
+```
+Copyright 2026 Alfgarda
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+```
